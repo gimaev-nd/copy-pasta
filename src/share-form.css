@@ -1,0 +1,13 @@
+td {
+    padding: 8px;
+    text-align: left;
+    color: navy;
+    cursor: pointer;
+}
+
+.text {
+    font-weight: bold;
+    background-color: yellow;
+    padding: 4px;
+    border-radius: 4px;
+}
