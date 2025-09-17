@@ -1,39 +1,35 @@
 <!DOCTYPE html>
-<html><head>
-<meta charset="UTF-8">
-<title>Create Share Form</title>
-<style>
-    body {
-        font-family: Arial, sans-serif;
-    }
-    form {
-        margin: 20px;
-    }
-    label {
-        display: block;
-        margin-bottom: 5px;
-    }
-    input[type="text"], input[type="email"] {
-        width: 100%;
-        padding: 10px;
-        margin-bottom: 10px;
-    }
-    button {
-        padding: 10px 20px;
-        background-color: #4CAF50;
-        color: white;
-        border: none;
-        cursor: pointer;
-    }
-</style>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Создать данные </title>
+    <script src="app.js"></script>
+    <link rel="stylesheet" href="app.css">
 </head>
+
 <body>
-<form action="/create" method="post">
-    <label for="name">Name:</label>
-    <input type="text" id="name" name="name" required>
-    <label for="email">Email:</label>
-    <input type="email" id="email" name="email" required>
-    <button type="submit">Create Share</button>
-</form>
+    <template id="row">
+        <tr>
+            <tr>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+            </tr>
+        </tr>
+    </template>
+    <form action="/create" method="post">
+        <table id="table">
+            <tr>
+                <th>Ключ</th>
+                <th>Значение</th>
+            </tr>
+            <tr>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+            </tr>
+        </table>
+    </form>
+    <button id="addRowButton">Добавить строку</button>
 </body>
+
 </html>
