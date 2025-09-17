@@ -3,18 +3,18 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Создать данные </title>
-    <script src="app.js"></script>
-    <link rel="stylesheet" href="app.css">
+    <title>Создать копи-пасту</title>
+    <script src="page.js"></script>
+    <link rel="stylesheet" href="/vendor/paper/css/paper.css">
+    <link rel="stylesheet" href="/site.css">
+    <link rel="stylesheet" href="page.css">
 </head>
 
 <body>
     <template id="row">
         <tr>
-            <tr>
-                <td><input type="text"></td>
-                <td><input type="text"></td>
-            </tr>
+            <td><input class="input-block" type="text"></td>
+            <td><input type="text"></td>
         </tr>
     </template>
     <form action="/create" method="post">
@@ -24,12 +24,18 @@
                 <th>Значение</th>
             </tr>
             <tr>
-                <td><input type="text"></td>
-                <td><input type="text"></td>
+                <td class="col sm-8"><input type="text"></td>
+                <td class="col sm-8"><input class="input-block" type="text"></td>
             </tr>
         </table>
     </form>
     <button id="addRowButton">Добавить строку</button>
+    <span id="copyLink" title="Скопировать ссылку на копи-пасту">🐾</span>
+    <span id="messageEl"></span>
+    <div class="paper preview">
+        <h3>Предварительный просмотр</h3>
+        <iframe id="iframe" src="" frameborder="0"></iframe>
+    </div>
 </body>
 
 </html>

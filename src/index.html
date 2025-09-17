@@ -1,19 +1,25 @@
 <!DOCTYPE html>
 <html>
+
 <head>
     <meta charset="UTF-8">
-    <title>My Page</title>
-    <script src="pbkdf2.js"></script>
-    <script src="app.js"></script>
+    <title>Копи-паста</title>
     <link rel="stylesheet" href="/vendor/paper/css/paper.css">
-    <link rel="stylesheet" href="app.css">
+    <link rel="stylesheet" href="/site.css">
+    <link rel="stylesheet" href="page.css">
 </head>
+
 <body>
-    <div id="container">Кликните по синему тексту, чтобы скопировать его</div>
-    <table id="table">
-        <tr> <th>Header 1</th> <td>Data 1</td> </tr>
-        <tr> <th>Header 2</th> <td>Data 2</td> </tr>
-    </table>
-    <a href="/create">Создать</a>
+    <h3>Создать копи-пасту</h3>
+    <ul>
+        <li><a href="/create?Имя&Телефон&Email">Визитка</a></li>
+        <li><a href="/create?ФИО&Дата рождения">ФИО + дата рождения</a></li>
+        <li><a href="/create?Серия&Номер&Кем выдан&Когда выдан&Код подразделения&Место рождения">Паспорт</a></li>
+        <!-- <li><a href="/create?">Свидетельство о рождении</a></li>
+        <li><a href="/create?">Свидетельство о браке</a></li> -->
+        <li><a href="/create?ИНН&СНИЛС">ИНН + СНИЛС</a></li>
+        <li><a href="/create">Что-то своё</a></li>
+    </ul>
 </body>
+
 </html>

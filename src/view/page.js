@@ -12,7 +12,14 @@ function parseQueryString(queryString, defaultParams) {
   return result;
 }
 
+function showButton(){
+    if (window.self == window.top) {
+      createButton.classList.remove('hidden');
+  }
+}
+
 function initApp(){
+  showButton();
   const default_row = {"ФИО": "Иванов Иван Иванович" }
   let params = parseQueryString(location.search, default_row);
   console.log(params);
