@@ -20,3 +20,7 @@ td {
     padding: 4px;
     border-radius: 4px;
 }
+
+#createButton {
+    margin-left: 28px;
+}

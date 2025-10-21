@@ -1,27 +1,14 @@
-function parseQueryString(queryString, defaultParams) {
-  const params = new URLSearchParams(queryString);
-  console.log(params);
-  if (!params.size) {
-    return defaultParams;
-  }
-
-  const result = {};
-  for (const [key, value] of params.entries()) {
-    result[key] = value;
-  }
-  return result;
-}
-
-function showButton(){
-    if (window.self == window.top) {
-      createButton.classList.remove('hidden');
+function showButton() {
+  if (window.self == window.top) {
+    createButton.classList.remove('hidden');
   }
 }
 
-function initApp(){
+function initApp() {
   showButton();
-  const default_row = {"ФИО": "Иванов Иван Иванович" }
-  let params = parseQueryString(location.search, default_row);
+  const default_row = { "ФИО": "Иванов Иван Иванович" }
+  const params_hash = location.hash.replace('#', '');
+  let params = parseQueryString(params_hash, default_row);
   console.log(params);
   let tbody = [];
   for (const key in params) {

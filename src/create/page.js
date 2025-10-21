@@ -1,17 +1,3 @@
-function parseQueryString(queryString, defaultParams) {
-    const params = new URLSearchParams(queryString);
-    // console.log(params);
-    if (!params.size) {
-        return defaultParams;
-    }
-
-    const result = {};
-    for (const [key, value] of params.entries()) {
-        result[key] = value;
-    }
-    return result;
-}
-
 function addKeyValue(event) {
     console.log(row.content);
     const newRow = row.content.cloneNode(true);
@@ -19,19 +5,45 @@ function addKeyValue(event) {
     tbody.appendChild(newRow);
 }
 
-function getViewUrl(){
-    params = []
+function saveForm(formData) {
+    const formId = getFormId();
+    console.log('save', formData);
+    localStorage.setItem(`form_${formId}`, JSON.stringify(formData));
+}
+
+function getFormData() {
+    const formData = {}
     for (tr of table.getElementsByTagName('tr')) {
         let inputs = tr.getElementsByTagName('input')
         // console.log(inputs.item(0).value, inputs.item(1).value)
         let key = inputs.item(0).value;
-        let value = inputs.item(1).value;
-        if (key && value) {
-            params.push(`${key}=${value}`)
+        let value = inputs.item(1).value || '-';
+        if (key) {
+            formData[key] = encodeURIComponent(value);
         }
     }
-    const url = params.join("&");
-    return `/view?${url}`;
+    return formData;
+}
+
+function getSavedFormData(formId) {
+    let formData = localStorage.getItem(`form_${formId}`);
+    if (formData) {
+        console.log(formData);
+        formData = JSON.parse(formData);
+    }
+    return formData;
+}
+
+function getViewUrl() {
+    const formData = getFormData();
+    saveForm(formData);
+    let flatFormData = [];
+    for (const formKey in formData){
+        let value = formData[formKey];
+        flatFormData.push(`${formKey}=${value}`)
+    }
+    const url = flatFormData.join("&");
+    return `/view#${url}`;
 }
 
 function updatePreview() {
@@ -41,23 +53,53 @@ function updatePreview() {
         lastViewURL = url;
         messageEl.innerHTML = ''
     }
+
 }
 
-function copyViewLink(event){
-      const text = getViewUrl();
-      const fullUrl = `${location.origin}${text}`;
-      navigator.clipboard.writeText(fullUrl);
-      messageEl.innerHTML = `Ссылка на <a target ="view-page" href="${fullUrl}">копи-пасту</a> скопирована. Можете её вставить и сохранить`;
+function copyViewLink(event) {
+    const text = getViewUrl();
+    const fullUrl = `${location.origin}${text}`;
+    navigator.clipboard.writeText(fullUrl);
+    messageEl.innerHTML = `Ссылка на <a target="_blank" href="${fullUrl}">копи-пасту</a> скопирована. Можете её вставить и сохранить`;
+}
+
+function popParam(params, paramName) {
+    const value = params[paramName];
+    if (value != undefined) {
+        delete params[paramName];
+    }
+    return value;
+}
+
+function getFormId() {
+    if (window.formId) {
+        return window.formId;
+    }
+    const params = getParams();
+    let formId = popParam(params, '_formId');
+    if (formId === undefined) {
+        formId = getRandomStr();
+        const new_href = `${location.href}&_formId=${formId}`
+        history.replaceState({}, '', new_href);
+    }
+    window.formId = formId;
+    return window.formId;
 }
 
 function initApp() {
     window.lastViewURL = '';
     addRowButton.addEventListener("click", addKeyValue);
-    let params = parseQueryString(location.search, { '': '' });
+    delete window.params;
+    params = getParams();
+    window.title = popParam(params, '_title');
+    const formId = getFormId();
+    const formData = getSavedFormData(formId) || params;
     let rows = [];
-    for (const key in params) {
-        const tr = `<tr><td><input type="text" value="${key}"></td> <td><input type="text" value="${params[key]}"></td></tr>`;
-        rows.push(tr);
+    for (const key in formData) {
+        if (key[0] != '_') {
+            const tr = `<tr><td><input type="text" value="${key}"></td> <td><input type="text" value="${formData[key]}"></td></tr>`;
+            rows.push(tr);
+        }
     }
     const tbody = table.tBodies.item(0);
     tbody.innerHTML = rows.join("\n");
