@@ -38,14 +38,19 @@ function getViewUrl() {
     const formData = getFormData();
     saveForm(formData);
     let flatFormData = [];
-    for (const formKey in formData){
+    for (const formKey in formData) {
         let value = formData[formKey];
         flatFormData.push(`${formKey}=${value}`)
     }
     const url = flatFormData.join("&");
     return `/view#${url}`;
 }
-
+function updateTelegramUrl(url) {
+    const formData = getFormData();
+    const text = '*a* **b** _c_ __d__: `xyz`';
+    const telegramUrl = `https://t.me/share/url?url=${url}&text=${text}`;
+    telegramLink.href = url;
+}
 function updatePreview() {
     const url = getViewUrl();
     if (url != lastViewURL) {
@@ -53,7 +58,7 @@ function updatePreview() {
         lastViewURL = url;
         messageEl.innerHTML = ''
     }
-
+    updateTelegramUrl(url);
 }
 
 function copyViewLink(event) {
@@ -125,3 +130,12 @@ const hashedPassword = hashPassword(password, salt);
 
 console.log(`Hashed Password: ${hashedPassword}`);
 */
+
+
+function escapeMarkdownV2(text) {
+    const escapeChars = ['_', '*', '[', ']', '(', ')', '~', '`', '>', '#', '+', '-', '=', '|', '{', '}', '.', '!'];
+
+    return text.split('').map(char => {
+        return escapeChars.includes(char) ? '\\' + char : char;
+    }).join('');
+}
