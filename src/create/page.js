@@ -19,7 +19,7 @@ function getFormData() {
         let key = inputs.item(0).value;
         let value = inputs.item(1).value || '-';
         if (key) {
-            formData[key] = encodeURIComponent(value);
+            formData[key] = decodeURIComponent(value);
         }
     }
     return formData;
