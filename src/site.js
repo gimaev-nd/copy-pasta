@@ -7,7 +7,7 @@ function parseQueryString(queryString, defaultParams) {
 
     const result = {};
     for (const [key, value] of params.entries()) {
-        result[key] = value;
+        result[decodeURIComponent(key)] = decodeURIComponent(value);
     }
     return result;
 }

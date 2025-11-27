@@ -7,7 +7,7 @@ function addKeyValue(event) {
 
 function saveForm(formData) {
     const formId = getFormId();
-    console.log('save', formData);
+    // console.log('save', formData);
     localStorage.setItem(`form_${formId}`, JSON.stringify(formData));
 }
 
@@ -19,7 +19,7 @@ function getFormData() {
         let key = inputs.item(0).value;
         let value = inputs.item(1).value || '-';
         if (key) {
-            formData[key] = decodeURIComponent(value);
+            formData[key] = value;
         }
     }
     return formData;
@@ -38,12 +38,33 @@ function getViewUrl() {
     const formData = getFormData();
     saveForm(formData);
     let flatFormData = [];
-    for (const formKey in formData){
-        let value = formData[formKey];
-        flatFormData.push(`${formKey}=${value}`)
+    for (const formKey in formData) {
+        let value = encodeURIComponent(formData[formKey]);
+        let key = encodeURIComponent(formKey);
+        flatFormData.push(`${key}=${value}`)
     }
     const url = flatFormData.join("&");
     return `/view#${url}`;
+}
+
+function updateTelegramUrl(url) {
+    const formData = getFormData();
+    let flatFormData = [];
+    for (const formKey in formData) {
+        let key = escapeMarkdownV2(formKey);
+        let value = formData[formKey];
+        flatFormData.push(`**${key}**: \`${value}\``)
+    }
+    const keys = flatFormData.join("\n");
+
+    // const keys = '**Ключ**: `значение`';
+    // const origin = location.origin;
+    const origin = 'https://shareform.gimaev-nd.ru';
+    // const siteUrl = encodeURIComponent(origin);
+    const viewUrl = encodeURIComponent(`${origin}${url}`);
+    const text = encodeURIComponent(`${keys}`);
+    const telegramUrl = `https://t.me/share/url?text=${text}&url=${viewUrl}`;
+    telegramLink.href = telegramUrl;
 }
 
 function updatePreview() {
@@ -53,7 +74,7 @@ function updatePreview() {
         lastViewURL = url;
         messageEl.innerHTML = ''
     }
-
+    updateTelegramUrl(url);
 }
 
 function copyViewLink(event) {
@@ -125,3 +146,12 @@ const hashedPassword = hashPassword(password, salt);
 
 console.log(`Hashed Password: ${hashedPassword}`);
 */
+
+
+function escapeMarkdownV2(text) {
+    const escapeChars = ['_', '*', '[', ']', '(', ')', '~', '`', '>', '#', '+', '-', '=', '|', '{', '}', '.', '!'];
+
+    return text.split('').map(char => {
+        return escapeChars.includes(char) ? '\\' + char : char;
+    }).join('');
+}
