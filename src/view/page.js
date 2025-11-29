@@ -23,7 +23,7 @@ function initApp() {
     if (target.tagName === "TD") {
       const text = target.textContent;
       navigator.clipboard.writeText(text);
-      container.innerHTML = `Текст <span class="text">${text}</span> скопирован в буфер обмена. Можете вставить его в любое текстовое поле`;
+      message.innerHTML = `Текст <span class="text">${text}</span> скопирован в буфер обмена. Можете вставить его в любое текстовое поле`;
     }
   });
 }

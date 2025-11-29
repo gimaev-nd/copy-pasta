@@ -7,7 +7,7 @@ function addKeyValue(event) {
 
 function saveForm(formData) {
     const formId = getFormId();
-    // console.log('save', formData);
+    console.log('save', formData);
     localStorage.setItem(`form_${formId}`, JSON.stringify(formData));
 }
 

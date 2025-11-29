@@ -6,6 +6,8 @@
     <title>Заголовок страницы</title>
     <script src="/site.js"></script>
     <script src="page.js"></script>
+    <script src="/vendor/mustache/js/mustache.js"></script>
+    <script src="/vendor/papaparse/js/papaparse.js"></script>
     <link rel="stylesheet" href="/vendor/paper/css/paper.css">
     <link rel="stylesheet" href="/site.css">
     <link rel="stylesheet" href="page.css">
@@ -16,6 +18,12 @@
     <div>Скопируйте таблицу из Excel или Google Таблицы вместе с заголовками и вставьте в поле ниже</div>
     <button click="changeMode()">Показать копи-пасты</button>
     <textarea id="textarea"></textarea>
+    <div id="content"></div>
+<script>
+const s = "{{a}} {{#b}}.{{.}} {{/b}}";
+content.innerHTML=Mustache.render(s, {"a":"b", "b":["c","d","e"]});
+</script>
+
 </body>
 
 </html>
