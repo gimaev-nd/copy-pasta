@@ -1,32 +1,40 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
+    <head>
+        <meta charset="UTF-8" />
+        <title>Просмотр копи-пасты</title>
+        <script src="/vendor/crypto-js/js/pbkdf2.js"></script>
+        <script src="/site.js"></script>
+        <script src="page.js"></script>
+        <link rel="stylesheet" href="/vendor/paper/css/paper.css" />
+        <link rel="stylesheet" href="/site.css" />
+        <link rel="stylesheet" href="page.css" />
+    </head>
 
-<head>
-    <meta charset="UTF-8">
-    <title>Просмотр копи-пасты</title>
-    <script src="/vendor/crypto-js/js/pbkdf2.js"></script>
-    <script src="/site.js"></script>
-    <script src="page.js"></script>
-    <link rel="stylesheet" href="/vendor/paper/css/paper.css">
-    <link rel="stylesheet" href="/site.css">
-    <link rel="stylesheet" href="page.css">
-</head>
-
-<body>
-    <div class="paper container container-md margin">
-        <div id="container">Кликните по <strong>синему</strong> тексту, чтобы скопировать его</div>
-        <table id="table">
-            <tr>
-                <th>Header 1</th>
-                <td>Data 1</td>
-            </tr>
-            <tr>
-                <th>Header 2</th>
-                <td>Data 2</td>
-            </tr>
-        </table>
-    </div>
-    <a id='createButton' class="paper-btn hidden" href="/">Создать свою копи-пасту</a>
-</body>
-
+    <body>
+        <h3>
+            <a class="home" href="/">🏠</a>
+            <span class="split">/</span>
+            Просмотр копи-пасты
+        </h3>
+        <div class="paper container container-md margin">
+            <div id="message">
+                Кликните по <strong>синему</strong> тексту, чтобы скопировать
+                его
+            </div>
+            <table id="table">
+                <tr>
+                    <th>Header 1</th>
+                    <td>Data 1</td>
+                </tr>
+                <tr>
+                    <th>Header 2</th>
+                    <td>Data 2</td>
+                </tr>
+            </table>
+        </div>
+        <a id="createButton" class="paper-btn hidden" href="/"
+            >Создать свою копи-пасту</a
+        >
+    </body>
 </html>
