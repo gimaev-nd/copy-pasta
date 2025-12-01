@@ -1,6 +1,12 @@
-body {
+.copy-pasta-example-list {
+    margin-top: 16px;
     background-image: url("/images/copy-pasta-2.png");
     background-repeat: no-repeat no-repeat;
-    background-position: 95% 50px;
-    background-size: 500px;
+    background-size: 250px;
+    min-height: 300px;
+    padding-left: 300px;
+    /*padding-top: 10px;*/
+    background-color: #e2e2e2;
+    border: silver 1px solid;
+    border-radius: 8px;
 }

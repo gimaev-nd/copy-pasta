@@ -1,27 +1,45 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
+    <head>
+        <meta charset="UTF-8" />
+        <title>Копи-паста</title>
+        <link rel="stylesheet" href="/vendor/paper/css/paper.css" />
+        <link rel="stylesheet" href="/site.css" />
+        <link rel="stylesheet" href="page.css" />
+    </head>
 
-<head>
-    <meta charset="UTF-8">
-    <title>Копи-паста</title>
-    <link rel="stylesheet" href="/vendor/paper/css/paper.css">
-    <link rel="stylesheet" href="/site.css">
-    <link rel="stylesheet" href="page.css">
-</head>
+    <body>
+        <h1>Добро пожаловать на копи-пасту</h1>
+        <section>Копи-паста сервис обмена информацией для параноиков</section>
 
-<body>
-    <h3>Добро пожаловать на копи-пасту</h3>
-    <section>Копи-паста сервис обмена информацией для параноиков</section>
-    <h3>Создать копи-пасту</h3>
-    <ul>
-        <li><a href="/create#Имя&Телефон&Email&_title=Визитка">Визитка</a></li>
-        <li><a href="/create#ФИО&Дата рождения&_title=Дата рождения">ФИО + дата рождения</a></li>
-        <li><a href="/create#Серия&Номер&Кем выдан&Когда выдан&Код подразделения&Место рождения&_title=Паспорт">Паспорт</a></li>
-        <!-- <li><a href="/create#">Свидетельство о рождении</a></li>
+        <div class="copy-pasta-example-list">
+            <h2>Создай свою копи-пасту</h2>
+            <ul>
+                <li>
+                    <a href="/create">Что-то своё</a>
+                </li>
+                <li>
+                    <a href="/create#Имя&Телефон&Email&_title=Визитка"
+                        >Визитка</a
+                    >
+                </li>
+                <li>
+                    <a href="/create#ФИО&Дата рождения&_title=Дата рождения"
+                        >ФИО + дата рождения</a
+                    >
+                </li>
+                <li>
+                    <a
+                        href="/create#Серия&Номер&Кем выдан&Когда выдан&Код подразделения&Место рождения&_title=Паспорт"
+                        >Паспорт</a
+                    >
+                </li>
+                <!-- <li><a href="/create#">Свидетельство о рождении</a></li>
         <li><a href="/create#">Свидетельство о браке</a></li> -->
-        <li><a href="/create#ИНН&СНИЛС">ИНН + СНИЛС</a></li>
-        <li><a href="/create">Что-то своё</a></li>
-    </ul>
-</body>
-
+                <li>
+                    <a href="/create#ИНН&СНИЛС">ИНН + СНИЛС</a>
+                </li>
+            </ul>
+        </div>
+    </body>
 </html>
